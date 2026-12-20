@@ -153,6 +153,18 @@ Done.
   runtime member that `libscan.py` finds). Pin each one from our own
   `.map` when the binary links, as nolfsrc did.
 
+### 3. build
+
+- **Run `link.exe` and `lib.exe` with Microsoft's `msvcrt.dll`, not
+  Wine's.** The linker uses the `qsort` of `MSVCRT.dll` to sort the
+  COMDATs that `/OPT:ICF` folds. Wine's builtin `qsort` puts equal
+  elements in a different order. Thus, under Wine's `msvcrt.dll`, the
+  folded functions go to different addresses, and the code after them
+  moves. To prevent this, run the linker from a directory that holds
+  Microsoft's `msvcrt.dll`, with `WINEDLLOVERRIDES='msvcrt=n'`. shogosrc
+  (`build/build.mk`, `out/linkbin/`) and avp2src (`build/build.mk`,
+  `out/native-link/`) do this.
+
 ## Open questions
 
 - **The European release.** The redump dump exists (above). Get it, and
