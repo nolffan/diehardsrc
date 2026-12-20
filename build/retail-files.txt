@@ -1,0 +1,176 @@
+## The retail game the build takes its data from: Die Hard: Nakatomi Plaza
+## (USA), as its setup installs it, with the English 1.04 patch over it.
+## This list holds no game data. It tells build/discs.py (`make retail`)
+## which bytes of the disc image, or which file of the patch, make each
+## file, and what each file must be (its size and SHA-256).
+## `build/discs.py scan` writes it again from the disc and the patch.
+##
+## D <id> <volume label> <volume blocks> <image size> <image SHA-256> <redump name>
+##   The disc image. It is recognised by its volume label and its volume
+##   size (blocks of 2048 bytes). The image size and SHA-256 are those of
+##   the .iso made from the redump .bin (2048-byte sectors).
+## P <id> <name> <members>
+##   The patch: a zip that holds these files.
+## F <path> <size> <SHA-256>
+##   One installed file: its path in the install (the game directory),
+##   its size and SHA-256.
+## W copy|wise <id>:<offset>:<length>
+##   How to read the file before it: those bytes of the disc image (of its
+##   2048-byte-sector form) are the file (copy), or the raw deflate stream
+##   that the Wise installer SETUP.EXE stores it as (wise).
+## W zip <id>:<member>
+##   The file is that file of the patch.
+## M <path>
+##   An empty folder that setup makes.
+## The fields are separated by one TAB.
+D	dh	NAKATOMI	260256	533004288	c39f43562ae4d0cf8ebe2a9d35dd56ad1c4835f7680231d44a1f2a387ebde1f4	Die Hard - Nakatomi Plaza (USA)
+P	p104	Die Hard: Nakatomi Plaza 1.04 (dhnp104en.zip)	lithtech.exe Nakatomi.exe Nakatomi3.rez readme.txt SoundMAX.dll
+F	autoexec.cfg	4562	11e33c58ccba5837b4113e59cc9e5934a282395e7960457fd1daaaceecc92ebc
+W	wise	dh:243589810:1291
+F	Autopan.flt	40960	a2e27ecbddca931dfed74306ba5ddc028a7b335075307cba05b667df717837f5
+W	wise	dh:243591101:19454
+F	Bandpass.flt	41472	34e29fdd1d0cb92b39963309a43e42e587199126a6b9629df6bcf355cf186ab1
+W	wise	dh:243610555:19618
+F	binkw32.dll	262656	6b33d3f6a522f08be15bf57a9af39aa6bcaaea3233e37b8dd66447a8f8871b59
+W	wise	dh:243630173:119434
+F	Capture.flt	33792	a9f27755dfd39329c6e1cf13d56049985f1d86271192ab4d1c6553fb5bd01c60
+W	wise	dh:243749607:14056
+F	cdaudio.dll	102400	8967725b35f916e8214aeeec14b4eef535943cdab45969503d2f3ad4e5ad11b4
+W	wise	dh:243763663:43477
+F	Chorus.flt	41984	6e8fd688d85a213b0113d3ac9affe475bed6468d37a97f3762d33703840f065d
+W	wise	dh:243807140:20004
+F	clientfx.fxd	172032	051f222b6d114f043b8baeab30eac643f625cc60c2067748cda2740a66490143
+W	wise	dh:243827144:73356
+F	Compress.flt	41472	85b325e3e1f8735be6578a25af6987ea04b8403ad17b83caec396f636e124a84
+W	wise	dh:243900500:19416
+F	Engine.REZ	33208	5f414ea171baac2b756d8b7447f2d1cec802b130527b67f99cd67d8de5597429
+W	wise	dh:243919916:2119
+F	engine32.dll	102400	fbeae85205bbb8a9fc20e1c9207efd957b6087e6bf4f3f42401bbfa92a3457f1
+W	wise	dh:243542313:41740
+F	Flange.flt	41984	1ae41eeb7c78f4e6b5e42e56cc3d653df68c5862e41720291d9de24123841e1e
+W	wise	dh:243922035:19887
+F	FontData.fnt	12152	c92494e860feb571a29b46c9d9af68f055e850ade02a72333d943076d794d155
+W	wise	dh:243941922:1262
+F	Footsteps/MasterFootsteps/MasterFootsteps.data/nakatomi2.dls	2857054	fcdde532d577af0d912dd10e3056bfd3b1ad911fb754a0f47c8f966b49d1b7c8
+W	wise	dh:530501169:2143948
+F	Footsteps/MasterFootsteps/MasterFootsteps.dla	42681	b8f8467f461bece013b7b16687ff77439604be3192fcb8ec69c6c181e3595352
+W	wise	dh:532645117:31079
+F	Footsteps/MasterFootsteps/MasterFootsteps.presets/bareCarpet.dla	5171	0a6bfeb9efbe49651602d851b629b447f22e91d9705ff54239929df92b7857d2
+W	wise	dh:532676196:796
+F	Footsteps/MasterFootsteps/MasterFootsteps.presets/bareConcrete.dla	5131	ae9d619ff38c79ad4e0b6e92360de852c4f9a25ced0c748ead6df6420120aae0
+W	wise	dh:532676992:769
+F	Footsteps/MasterFootsteps/MasterFootsteps.presets/bareGrate.dla	5136	7b1c29829b48c4ca48a6a057222083d604cd6ed7e09d62e7b34ea78ce4da8b55
+W	wise	dh:243589032:778
+F	Footsteps/MasterFootsteps/MasterFootsteps.presets/bareMetal.dla	5135	66b0da9200992b5a349e98f360a77fc93e0d0ba369475da601841212ef36a1e9
+W	wise	dh:243588238:794
+F	Footsteps/MasterFootsteps/MasterFootsteps.presets/bareVent.dla	5128	473eea52ee758b3afd5651f65e27d6a19a41b3aef66344c92c80fa6355cd8f5b
+W	wise	dh:243587445:793
+F	Footsteps/MasterFootsteps/MasterFootsteps.presets/bareWood.dla	5095	cbe7c05aedcd98ba398519a2bd5d5b5940c51af229d267050ebc30695d0fbef2
+W	wise	dh:243586682:763
+F	Footsteps/MasterFootsteps/MasterFootsteps.scs	38471	6281d7acc9120210d87888071ab3c234d9091497e618121674e6ba3d313e5ad3
+W	wise	dh:243584468:2214
+F	Footsteps/MasterFootsteps/NakatomiFootsteps3.spf	951	9906204d76f55ce193c436c8c9ce981bd8a46045fd8a92bfc87c13832d86a13d
+W	wise	dh:243584059:409
+F	Highpass.flt	40960	484914aabfc9c5bb0155f28b927b3eb6c7c7d1aa306bb0ba7d1b40b336df5a0a
+W	wise	dh:243943184:19542
+F	Laginter.flt	45056	754ee63839a88aa646cfab763721615980b7fd4145d63bd1c636196258afb62e
+W	wise	dh:243962726:21865
+F	Launcher.ico	6006	a295519c004f13e320fd884183718742f182d3aebf415149996233b96c448f56
+W	wise	dh:243984591:2803
+F	license.rtf	15562	94e3ba193fbe8b580da7a6dad6e2249512aa45ad30b283206c56d723ad7eff0b
+W	wise	dh:243987394:6077
+F	Lithtech.exe	954368	dd66c46279aae8dbd82f43f46446644de750781009fb73cd17dce89a517597fe
+W	zip	p104:lithtech.exe
+F	lithtech.exp	602	7d6139614a7927e589dffc083540a3e656c3d4e38148302ec1fee2d79c6818fe
+W	wise	dh:244483471:330
+F	lithtech.lib	1984	72cb2ad12743c3b3df6f3773bd020d35874d81e2c859411e1a728d11da49b30c
+W	wise	dh:244483801:549
+F	Lowpass.flt	40960	51be252bc216bbd345b69a44a3dcb36554a08ad0dc96ed5064d51b15949fea1a
+W	wise	dh:244484350:19532
+F	ltmsg.dll	45056	45ff36afe7d4b36c1a833948b2c79f8b81b807a0e521a74844f047c3865f8f1f
+W	wise	dh:244503882:15464
+F	Mdelay.flt	41472	2b7603d41a7840550e1763cad2aa3af34be3c0cc9568bde982d0bcc53d0ec52c
+W	wise	dh:244519346:19567
+F	Movies/fox.bik	5049968	472ba4db6fe7983d84e9a3fa48035ce30355a94ef5e67a9a18df413368d5d93f
+W	wise	dh:238570052:4972261
+F	Movies/lithtech.bik	2539652	f4dab811ad6c2d8ffb675270354c5d0cc589576ac5ad2aa9e6a76b7c403c84b2
+W	wise	dh:236156584:2413468
+F	Movies/piranha.bik	1439948	fca2718c4aaafab31dc8d6bcb3b144f50bab8efff053dc899955632c026e14fa
+W	wise	dh:234750971:1405613
+F	Movies/sierra.bik	3634276	66233ebf173786887232586b17a9af16b2522ffc3affbf952cdab1796a07a20a
+W	wise	dh:231178857:3572114
+F	Movies/soundmax.bik	4720008	5e9d587b4b3d5dd806844bb7414bbaaa96a875955b8d46950a2b7e761371d71f
+W	wise	dh:226552845:4626012
+F	Mp3dec.asi	126464	0fce7cda7db80498029f1527d3033ae990afae8926fd315d53779ff8ca4998e0
+W	wise	dh:244538913:55956
+F	mss32.dll	347648	f09e6024ad35eb6b7b46982efb998df26d162391b26fcf56519a4c23fcbc7015
+W	wise	dh:244594869:151445
+F	Mssa3d.m3d	51200	cf0a7190069a2a481680075893a9d6d41945f308a382f9ab4e92166be4f4e7ae
+W	wise	dh:244746314:24670
+F	Mssa3d2.m3d	60928	da6997a9baa42ab6f5e6e7d5464b05cdc4ef20daacacdbfbc7336942a196b514
+W	wise	dh:244770984:29343
+F	mssb16.tsk	4640	9e610c299313f5a95d31e779b0b846f7006758ae416a27a62fa2e2fb13884b7e
+W	wise	dh:244800327:2647
+F	Mssdolby.m3d	64512	96cdf54aab85e1c29c4b344fe9ba73e3298c9265b76f34994bb208f930eddc9e
+W	wise	dh:244802974:31933
+F	Mssds3dh.m3d	50688	082d95ef6ec53dcdfe75edc89e88585ac44929e042bf60b3749f3ec4623b9ae0
+W	wise	dh:244834907:24089
+F	Mssds3ds.m3d	49664	7e87f1e25c4b1b9aa48a0ec4e0f8518f7ee6e788827ababb524ff04d86b2b931
+W	wise	dh:244858996:23939
+F	Mssdx7sh.m3d	50688	a83a292b9d9d46790c1d05a22d80a5e76dd8a36133acfb976d885d5cfe3a3286
+W	wise	dh:244882935:24340
+F	Mssdx7sl.m3d	50688	6449f01b675ed8e0823f26c55a679d8d8a5179aca1a882fb44b78f4ceba65db0
+W	wise	dh:244907275:24337
+F	Mssdx7sn.m3d	50688	cac2576b2296bd88a72dd513dc09efc56b49ff1d229a609a6c7418c645d82e88
+W	wise	dh:244931612:24346
+F	Msseax.m3d	53760	b15cee4cdc603b5a303a066e2271219a2f829473aefb34961c797ecef4157b72
+W	wise	dh:244955958:25592
+F	Msseax2.m3d	69120	131a9b799482377eced5018a15ee4bbb0df10b9ebedf4a88b37515595a3d62de
+W	wise	dh:244981550:33147
+F	Mssfast.m3d	63488	1c995154a7c7f33920330614699b3ab8f14c70ff1015cc05e8db911e4b5dd294
+W	wise	dh:245014697:31124
+F	Mssrsx.m3d	352768	491fd8b1171326776386a82161fe2f05d2b6ad54cdb34fe39ab8f0c6afec7781
+W	wise	dh:245045821:205856
+F	Msvcp60.dll	401462	2b6b93c2d66969eb00258e2b5ad6172decebada096e3b1b077a3380c80e4a072
+W	wise	dh:226435030:117815
+F	Nakatomi.exe	1793491	93beaa137d4ed862b2bb00d81ed4c1f5fdc18fd324d9213d3b9ef76624e6ca3f
+W	zip	p104:Nakatomi.exe
+F	Nakatomi.rez	629641459	0963929f5ba699aab1665dd596f4dbd4ed254e6ce0957a58bbf69d19552fd524
+W	wise	dh:245851776:283310575
+F	Nakatomi2.rez	205380519	f8647a5fdecb92a98a7cccfbc1b4a388991c0987e51c0058bc70b9650d24a4bb
+W	copy	dh:20826112:205380519
+F	Nakatomi3.rez	1273949	e3e0d0ce4cdab1bdf1529dab25f1ad6cb8cb7ec35c687138b5580db59ea46c51
+W	zip	p104:Nakatomi3.rez
+F	Parmeq.flt	41472	cbd1c1fed73240db26f9cab0ee4ebbe47815ab511364b64b5b2556e620f2b483
+W	wise	dh:529162351:19757
+F	Phaser.flt	52224	beaa7e93cc0d309eb70979d1909c6a92ed68a1f6e22a60b4089004d4c4022002
+W	wise	dh:529182108:25086
+F	readme.txt	12605	57f7af1e1ea5baa0694c7bbce6bc043f4b075ad09628f8f4fb1709bbcb366ab7
+W	zip	p104:readme.txt
+F	Register Die Hard Nakatomi Plaza Online.url	99	726bbaf7ba87d124186ed4376233b1e1c82e8f78ebca2921df2f70782441f969
+W	wise	dh:226434927:103
+F	Reson.flt	40960	3feca589cb6b97229fb3ecbc3dc7188403fb7577fb29d881f0a2e42e6d1143e1
+W	wise	dh:529207194:19540
+F	Reverb1.flt	41984	cece0f4ba833b1828320f14a6fd845038373db52c491de3d98a6937f270932a8
+W	wise	dh:529226734:19971
+F	Reverb2.flt	52736	ffe222e8131a9db679bf5d8c2fa91940b919541a10c15b104c382545419fa4e8
+W	wise	dh:529246705:25439
+F	Reverb3.flt	56832	87d3b72a241c11ed0116f9977c51b8cbe2dfb19e43b03509f7cc6271aac30006
+W	wise	dh:529272144:27577
+F	Ringmod.flt	41472	70f9ce46059caa24265fba39146d7f32bc2c7c2cfc6c882419bbb96001033259
+W	wise	dh:529299721:19515
+F	Sdelay.flt	41472	207cd5b9d5d03b93edda236549408bd7aa9ff61f0124b5ed0151797415c4c3e2
+W	wise	dh:529319236:19797
+F	server.dll	339968	a7b771bdb3503ed5a15775135f6b5ea602c5936f47941942043df1febac81144
+W	wise	dh:529339033:177268
+F	Shelfeq.flt	52736	0d948f7a7869b20cae24cbb33b15350ca43888e113bb74898f5d3a31818ab2b4
+W	wise	dh:529516301:25298
+F	Smackw32.dll	83456	ab21e93c78f8ffdd88585b5bcf71d846eb11ca72f274e17beac240bcc3334438
+W	wise	dh:529541599:36937
+F	SoundMAX.dll	1036288	0ff652d97340e3908ead162238ee54253df43e1176f9cfe6804a21a2f9382983
+W	zip	p104:SoundMAX.dll
+F	Unwise.exe	164864	7128574752f0a7da1284d589c195aafe25c29f825d7028cebdb21a7ecc44dc00
+W	wise	dh:530021765:59784
+F	WONDLL.dll	1019904	5a4e509fbe408a16dd7e1570dfb106a3021b0a15d65df2d6a06aa6b10bfdb023
+W	wise	dh:530081549:419620
+M	Save
