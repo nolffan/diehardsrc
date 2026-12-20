@@ -93,11 +93,11 @@ MD5 60224b45772ab74a23f4cf4c348ac17a) was not examined (Cloudflare).
 | `Object.lto` | 1.04 | 516 KB | 2,875 | the game: server objects (`OBJECT.lto` in `Nakatomi3.rez`) |
 | `CRes.dll`, `SRes.dll` | 1.0 | 17 bytes each | 2 each | the game's resource DLLs: Debug builds with no resources (in `Nakatomi.rez`) |
 
-14,238 functions in 2,022,063 bytes of counted code. Every binary is VC6,
+14,236 functions in 2,021,634 bytes of counted code. Every binary is VC6,
 in four revisions: 8168, 8447, 8799, and SP5 with the Processor Pack
 (9044) for the 1.04 engine and client (`progress/COMPILERS.md`). Every
-toolchain is in `ext/toolchains/`. The engine also links the DirectX 8.0
-SDK's libraries, which are not.
+toolchain is in `ext/toolchains/`, with the DirectX 8.0 SDK, whose
+libraries the engine links.
 
 Third-party, and not built here: Bink and Smacker, Miles (with its filters,
 3D providers and MP3 decoder), Staccato Systems' SynthCore 3
@@ -129,7 +129,7 @@ WON's `WONDLL.dll`, Microsoft's `Msvcp60.dll` and Wise's `Unwise.exe`.
 | 3 | `build`: `build/env.sh`, `build/build.mk` and `build/compile.sh` (nolfsrc's, with each binary's revision), `build/all.sh` to assemble a game directory from the retail data (`ext/tools/retailextract.py resources`), `build/variant.sh` (debug, modern) | 2 | |
 | 4 | `game`: `CShell.dll` (9044), `Object.lto` (8168), `clientfx.fxd` (8447), `CRes.dll` and `SRes.dll` (Debug, 8447). Find which game's code Piranha started from, from the strings, the class layouts and the vtables | 3 | |
 | 5 | `small`: `ltmsg.dll`, `cdaudio.dll` (from avp2src's), `engine32.dll` (WONAPI's `CDKey`) | 3 | |
-| 6 | `engine`: `server.dll` (8447) from nolfsrc's; `Lithtech.exe` (9044): the client from nolfsrc's, the Direct3D 8 renderer from the disassembly, with Jupiter's as a guide. Place D3DX as `middleware` when the DirectX 8.0 SDK is held | 3 | |
+| 6 | `engine`: `server.dll` (8447) from nolfsrc's; `Lithtech.exe` (9044): the client from nolfsrc's, the Direct3D 8 renderer from the disassembly, with Jupiter's as a guide | 3 | |
 | 7 | `launcher`: `Nakatomi.exe` from the retail disassembly, without the wrapper. The five encrypted pages must be read from the running launcher (the wrapper decrypts them) | 3 | |
 | 8 | `boot`: the built binaries in the game under Wine, to the menu, a level, saving and loading (`make test`, `ext/tools/playtest.sh`) | 4-7 | |
 | 9 | `match`: byte-matching, module by module, ratcheted by `make progress` | 4-7 | |
@@ -170,12 +170,17 @@ Done.
 - **The European release.** The redump dump exists (above). Get it, and
   compare its binaries with the USA ones. Is there a European English
   patch, or does `dhnp104en.zip` apply to it?
-- **The DirectX 8.0 SDK** (November 2000) is not in `ext/toolchains/`.
-  It is needed to confirm the engine's cl 13.00.8830 and 0x25/8755 rows,
-  and to place D3DX (and its copy of the IJG JPEG library) as
-  `middleware`. Until then, only D3DX's matrix functions (0x4797be to
-  0x479bcc) are `middleware`, and the rest of D3DX counts as the engine's
-  own code.
+- **The end of the engine's `.text`.** After the D3DX texture block and
+  the thunk of `Direct3DCreate8`, the code from 0x4b7d26 to 0x4b8008 is
+  not identified: it uses C++ exception handling, as D3DX and the
+  renderer do, and the engine's other code does not. After it, from
+  0x4b8008 to 0x4b8cfc, are the EH funclets and handlers of the
+  renderer's own functions (0x47a1ec to 0x4ae3d4). Both are above `app`,
+  thus `crt`, and not counted. Find what the first one is, and put the
+  funclets of the renderer in `app` when our link gives their place.
+- **The IJG JPEG library.** The engine has its message table, as D3DX
+  does, but `libscan.py` finds none of its functions. Find where the
+  table comes from.
 - **The objects without `@comp.id`**: 5 in `Lithtech.exe`, 1 in
   `server.dll`, 6 in `cdaudio.dll`, 17 in `Nakatomi.exe`, 1 in
   `CShell.dll`. Identify them (an assembler other than MASM, or a library

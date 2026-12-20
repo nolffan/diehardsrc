@@ -40,7 +40,7 @@ make help                       # everything else
 ## Where it stands
 
 Started. `make retail` installs the retail game, and the scoreboard scores
-every retail binary against our build: 14,238 functions, none written yet.
+every retail binary against our build: 14,236 functions, none written yet.
 The compilers are in `ext/toolchains/` (`progress/COMPILERS.md`).
 `docs/PLAN.md` is the plan, package by package.
 
@@ -57,7 +57,7 @@ those functions make up (`progress/README.md`).
 
 | Binary | | Byte-identical functions | Byte-identical code | | Unwritten | Unplaced |
 |---|---|--:|--:|---|--:|--:|
-| `Lithtech.exe` | the engine (1.04), with its Direct3D 8 renderer | 0 / 6,084 | 0 / 715,171 bytes | `░░░░░░░░░░░░░░░░░░░░` 0.0% | 6,084 | 0 |
+| `Lithtech.exe` | the engine (1.04), with its Direct3D 8 renderer | 0 / 6,082 | 0 / 714,742 bytes | `░░░░░░░░░░░░░░░░░░░░` 0.0% | 6,082 | 0 |
 | `server.dll` | the engine's server (1.0) | 0 / 2,609 | 0 / 271,373 bytes | `░░░░░░░░░░░░░░░░░░░░` 0.0% | 2,609 | 0 |
 | `cdaudio.dll` | the engine's CD-audio music driver | 0 / 84 | 0 / 6,194 bytes | `░░░░░░░░░░░░░░░░░░░░` 0.0% | 84 | 0 |
 | `engine32.dll` | the CD-key check | 0 / 177 | 0 / 25,721 bytes | `░░░░░░░░░░░░░░░░░░░░` 0.0% | 177 | 0 |
@@ -68,7 +68,7 @@ those functions make up (`progress/README.md`).
 | `CRes.dll` | the game: client resources | 0 / 2 | 0 / 17 bytes | `░░░░░░░░░░░░░░░░░░░░` 0.0% | 2 | 0 |
 | `SRes.dll` | the game: server resources | 0 / 2 | 0 / 17 bytes | `░░░░░░░░░░░░░░░░░░░░` 0.0% | 2 | 0 |
 | `ltmsg.dll` | the engine's messages, not in the total | 0 / 8 resources | 0 / 3,322 bytes | `░░░░░░░░░░░░░░░░░░░░` 0.0% | 8 | -- |
-| **All** | | **0 / 14,238** | **0 / 2,022,063 bytes** | `░░░░░░░░░░░░░░░░░░░░` **0.0%** | **14,238** | **0** |
+| **All** | | **0 / 14,236** | **0 / 2,021,634 bytes** | `░░░░░░░░░░░░░░░░░░░░` **0.0%** | **14,236** | **0** |
 <!-- progress:end -->
 
 ## Layout

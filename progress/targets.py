@@ -52,14 +52,37 @@ runtime's first unique hit starts, or at the run of import thunks (`jmp
 that boundary is "provisional", to be pinned from our .map (which names
 the library of every function) once there is one, as nolfsrc did.
 
-The engine links code of the DirectX 8.0 SDK (not held in ext/toolchains;
-COMPILERS.md): its Rich header's cl 13.00.8830 objects (C++ x58, C x1) and
-tool 0x25 build 8755 objects (x9), which avp2src's d3d.ren also has. Only
-D3DX's matrix functions are placed so far, by d3dx8.lib of the 8.1 SDK
-(d3dxmath.obj's and d3dxmathx86.obj's, at the same addresses whichever
-object of d3dx8.lib is searched). The engine also holds the IJG JPEG
-library's message table, as D3DX 8.1 does: the rest of D3DX is still
-inside `app`.
+The engine links code of the DirectX 8.0 SDK (ext/toolchains/dxsdk-8.0;
+COMPILERS.md): its Rich header's cl 13.00.8830 objects are those of
+d3dx8.lib, and its tool 0x25 build 8755 objects are the SDK's import
+libraries. `libscan.py` with the 8.0 SDK's d3dx8.lib finds 153 functions at
+exactly one address (51 with the 8.1 SDK's). They make two blocks of D3DX,
+each with import thunks at its two ends (the order of the link):
+
+  0x4797be..0x479d7a  d3dxmath.obj: D3DXMatrixMultiply to
+                      D3DXMatrixLookAtLH, 10 functions. Before it, the
+                      thunk of DDRAW.dll's DirectDrawCreateEx; after it,
+                      the thunk of DINPUT.dll's DirectInputCreateA.
+                      Inside `app`
+  0x4b0352..0x4b7d20  d3dx8tex.obj (D3DXLoadSurfaceFromMemory),
+                      cd3dxblt.obj, cd3dxcodec.obj, s3tchelp.obj, s3tc.obj:
+                      111 hits. Before it, the thunks of WSOCK32.dll; after
+                      it, the thunk of d3d8.dll's Direct3DCreate8. Above
+                      `app`, after msvcrt.lib's static members
+  0x4b8cfc..0x4b8d9c  the unwind funclets and handlers of that block (the
+                      handlers that cd3dxcodec.obj's functions give to
+                      __EH_prolog), at the end of .text with those of the
+                      engine's own code
+
+The other unique hits are not D3DX's code: the inline members of
+D3DXVECTOR3 and D3DXCOLOR (d3dx8math.inl) and the vector constructor
+iterator, which the engine's own objects compile (0x401c9b, 0x415b8f,
+0x441e8c, 0x4592e4), and two 48-byte destructors (??1CD3DXEffectCompiler,
+??1CD3DXDeclarationCompiler) that match one destructor of the renderer at
+0x4ad115 by chance. The code from 0x4b7d26 to 0x4b8008, after the thunk of
+Direct3DCreate8, is not identified: it uses C++ exception handling, as
+D3DX and the renderer do (the engine's other code does not), and its
+handler (0x4b8da6) is the last one of .text. It stays `crt`.
 """
 
 REFERENCE = "out/reference"     # build/reference.sh writes it
@@ -95,12 +118,12 @@ TARGETS = [
          # import thunks from 0x4afdd0 (mss32.dll's AIL_shutdown, then
          # MSVCRT.dll's _ftol and _purecall)
          app=[(0x00401000, 0x004afdd0)],
-         # D3DX (the DirectX 8.0 SDK's d3dx8.lib, by the Rich header):
-         # x86_D3DXMatrixMultiply (0x4797be) to D3DXMatrixIdentity
-         # (0x479b78 + 84), 19 hits of the 8.1 SDK's d3dx8.lib. The rest of
-         # the library (its texture loaders and the IJG JPEG library it
-         # carries) is not placed yet
-         middleware=[(0x004797be, 0x00479bcc)]),
+         # D3DX (the DirectX 8.0 SDK's d3dx8.lib): the matrix code, the
+         # texture code above `app`, and the texture code's EH funclets
+         # (the docstring above)
+         middleware=[(0x004797be, 0x00479d7a),
+                     (0x004b0352, 0x004b7d20),
+                     (0x004b8cfc, 0x004b8d9c)]),
     dict(label="server.dll", what="the engine's server (1.0)", kind="image",
          shipped=REFERENCE + "/server.dll", stem="server",
          built="src/engine/server/Release/server.dll", optional=True,

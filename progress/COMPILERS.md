@@ -37,8 +37,8 @@ the image was linked with (`ext/tools/compid.py` on each tree's libraries):
 "Provisional" means that the Rich header names the toolchain, and no
 function has been compiled with it yet. A row becomes "proven" when the
 build matches functions with it. Every toolchain in this table is in
-`ext/toolchains/`. The DirectX 8.0 SDK, whose libraries the engine links,
-is not (below).
+`ext/toolchains/`, and so is the DirectX 8.0 SDK, whose libraries the
+engine links (`dxsdk-8.0`, below).
 
 The linker rows are `link 6.00.8447`, which `msvc-6.00-8447`,
 `msvc-6.00-8966` and `msvc-6.00-9044` all hold, and `link 6.00.8168`
@@ -79,27 +79,26 @@ engine was compiled with SP3 (`msvc-6.00-8447`), as NOLF's engine was.
 
 The cl 13.00.8830 and 0x25/8755 rows are the rows that avp2src's `d3d.ren`
 also has (avp2src `progress/COMPILERS.md`). Build 8830 is a Visual C++ 7.0
-beta; tool 0x25 is not named by `richhdr.py`. They are most probably the
-libraries of the DirectX 8.0 SDK (November 2000): the import libraries of
-`d3d8.lib`, `dinput.lib`, `ddraw.lib` (`Lithtech.exe`) and `dplayx.lib`
-(`server.dll`, which imports `DPLAYX.dll`), `dxguid.lib`, and in the
-engine `d3dx8.lib`. The evidence:
+beta; tool 0x25 is not named by `richhdr.py`. They are the libraries of
+the DirectX 8.0 SDK (November 2000, `ext/toolchains/dxsdk-8.0`):
 
-* The 8.1 SDK's `d3dx8.lib` (cl 13.00.9178, `ext/toolchains/dxsdk-8.1`)
-  finds 19 functions of D3DX's matrix code at exactly one address in the
-  1.04 engine (`x86_D3DXMatrixMultiply` at 0x4797be, to
-  `D3DXMatrixIdentity`), and nothing of its larger code. Thus the
-  engine has D3DX, but not the 8.1 build of it.
+* `compid.py` gives the 8.0 SDK's `d3dx8.lib` and `dxguid.lib` as
+  cl 13.00.8830, and its import libraries `d3d8.lib`, `dinput.lib` and
+  `dplayx.lib` as tool 0x25 build 8755 (`dinput.lib` has 8830 objects
+  too). `ddraw.lib` has no `@comp.id`. The 8.1 SDK's libraries are
+  cl 13.00.9178 and implib 7.00.9210.
+* `libscan.py` with the 8.0 SDK's `d3dx8.lib` finds 153 functions at
+  exactly one address in the 1.04 engine. The 8.1 SDK's finds 51 (19 of
+  them D3DX's matrix code). They make two blocks: the matrix code of
+  `d3dxmath.obj` (0x4797be to 0x479d7a, 10 functions), and the texture
+  code of `d3dx8tex.obj`, `cd3dxblt.obj`, `cd3dxcodec.obj`, `s3tchelp.obj`
+  and `s3tc.obj` (0x4b0352 to 0x4b7d20, 111 hits), which is after
+  `msvcrt.lib`'s static members. `progress/targets.py` makes both blocks,
+  and the EH funclets of the second one, `middleware`.
 * The engine has the message table of the IJG JPEG library, which D3DX
-  carries (dfsrc's `progress/COMPILERS.md`, D3DX 8.1).
-* The 8.1 SDK's own import libraries and `dxguid.lib` are cl 13.00.9178
-  and implib 7.00.9210 (`compid.py`). An SDK one release older gives the
-  older builds.
-
-The DirectX 8.0 SDK is not in `ext/toolchains/`. To confirm the rows, and
-to place D3DX as `middleware`, add it (its `lib/`: `d3dx8.lib`,
-`dxguid.lib`, `d3d8.lib`, `dinput.lib`, `ddraw.lib`, `dplayx.lib`) and run
-`ext/tools/libscan.py` and `compid.py` with it.
+  carries (`jerror.obj` and the other `j*.obj` members of `d3dx8.lib`).
+  `libscan.py` finds no function of the JPEG library in the engine. Where
+  the table comes from is not known yet.
 
 The images have no PDB path and no source-file names.
 

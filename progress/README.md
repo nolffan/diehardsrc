@@ -66,8 +66,9 @@ The bars in `README.md` are identical bytes divided by all counted bytes.
   `targets.py` gives the boundary of each binary and how it was found
   (`ext/tools/libscan.py`). Each boundary is provisional until our `.map`
   gives it.
-* **D3DX** (`middleware`). The engine links D3DX of the DirectX 8.0 SDK.
-  Only its matrix functions are placed yet (`targets.py`).
+* **D3DX** (`middleware`). The engine links D3DX of the DirectX 8.0 SDK:
+  its matrix code inside the engine's own code, and its texture code after
+  the C runtime (`targets.py`).
 * **The encrypted pages** of the launcher (`encrypted`): five pages of
   `.text` that its protection wrapper keeps encrypted.
 * **The third-party DLLs**: Bink, Smacker, Miles, SynthCore
