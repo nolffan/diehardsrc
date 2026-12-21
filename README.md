@@ -26,23 +26,11 @@ as well. Their fixes go behind `DIEHARDSRC_MODERN`, into the modern build
 only (`docs/RETAIL_BUGS.md`), so the legacy build continues to match the
 retail one.
 
-This repository holds no part of the game: `make retail` installs it from
-your own image of the disc and the patch (`docs/BUILDING.md`).
-
-```sh
-git submodule update --init
-ln <your disc image> <the patch zip> isos/   # isos/SHA256SUMS
-make retail                     # install the retail game into out/retail/
-make progress                   # score our build against the retail binaries
-make help                       # everything else
-```
-
-## Where it stands
-
-Started. `make retail` installs the retail game, and the scoreboard scores
-every retail binary against our build: 14,236 functions, none written yet.
-The compilers are in `ext/toolchains/` (`progress/COMPILERS.md`).
-`docs/PLAN.md` is the plan, package by package.
+The retail game is *Die Hard: Nakatomi Plaza* (USA) with the English
+1.04 patch. This repository holds no part of it: `make retail` installs
+it from your own image of the disc and the patch.
+[`docs/LICENSE_NOTES.md`](docs/LICENSE_NOTES.md) tells which code is
+whose.
 
 ## Progress
 
@@ -51,16 +39,60 @@ function by function: the table, and how the scoring works and what it
 leaves out, are in [`progress/README.md`](progress/README.md). Which
 compiler built each binary, and the evidence, is `progress/COMPILERS.md`.
 
-## Layout
+## Build
 
-* `build/` -- the build scripts (`build/discs.py`: the retail install;
-  `build/retail.py`: the retail layout; `build/reference.sh`,
-  `build/progress.sh`: the scoreboard).
-* `progress/` -- the scoreboard's baseline and evidence
-  (`progress/targets.py`: what is scored; `progress/COMPILERS.md`: what
-  built each binary).
-* `docs/` -- `BUILDING.md`, `PLAN.md`, `MODERN.md`, `RETAIL_BUGS.md`.
-* `ext/tools/`, `ext/toolchains/` -- the reconstruction tools and the
-  compilers (submodules).
-* `isos/` -- your disc image and the patch (not committed;
-  `isos/SHA256SUMS` is).
+You need Linux with Docker, the submodules (`git submodule update
+--init`), and your own image of the disc, *Die Hard - Nakatomi Plaza
+(USA)*, and the English 1.04 patch, `dhnp104en.zip`, in `isos/`. See
+[`docs/BUILDING.md`](docs/BUILDING.md), "What you need".
+
+```sh
+git submodule update --init
+ln <your disc image> <the patch zip> isos/   # isos/SHA256SUMS
+make            # now: the retail game, installed into out/retail/diehard-usa-1.04/
+make progress   # how much of the build matches the retail binaries
+```
+
+There is no build of the game yet: `make` installs the retail game, and
+the scoreboard scores each retail binary as unwritten. `make help` lists
+the other targets. [`docs/BUILDING.md`](docs/BUILDING.md) explains the
+build in detail.
+
+## Play
+
+There is no release to download and no build to play yet. See
+[`docs/INSTALL.md`](docs/INSTALL.md) for what there is now. What the
+modern build is to change is listed in [`CHANGELOG.md`](CHANGELOG.md),
+and in detail in [`docs/MODERN.md`](docs/MODERN.md). The retail bugs that
+it is to fix are to go in [`docs/RETAIL_BUGS.md`](docs/RETAIL_BUGS.md).
+The console and its commands are in [`docs/CONSOLE.md`](docs/CONSOLE.md),
+and the console variables in [`docs/VARIABLES.md`](docs/VARIABLES.md).
+
+## Contributing
+
+All the work is still to do: no function is written yet.
+[`docs/PLAN.md`](docs/PLAN.md) gives the plan, package by package, the
+sources, and the open questions. `ext/tools/guides/` explains the
+method, from reading the retail machine code to the compiler quirks that
+decide the last few bytes. `make progress` (after `make`) shows where
+things stand, and it fails when a change breaks a function that matched
+before. When a change makes more functions identical, run `make
+progress-update` and commit `progress/` with the subject `progress: N ->
+M identical`. There is no CI yet: `make progress-ci` checks a build
+against the hashes that `make progress-update` records, but it finds no
+new matches (`progress/README.md`).
+
+## Credits
+
+This project builds on the work of others:
+
+- **Piranha Games** and **Fox Interactive**, for _Die Hard: Nakatomi
+  Plaza_.
+- **Monolith Productions**, for LithTech, and for releasing the game
+  code of _No One Lives Forever_ and _Aliens versus Predator 2_, on which
+  the game's code was built.
+- **nolfsrc** and **avp2src**, whose reconstructions of the LithTech
+  engine of the Talon line this project is to start from.
+- **Wine**, which runs the compilers on Linux.
+- **redump.org**, for the verified disc image that the install checks
+  against.

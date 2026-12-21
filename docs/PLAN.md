@@ -165,6 +165,21 @@ Done.
   (`build/build.mk`, `out/linkbin/`) and avp2src (`build/build.mk`,
   `out/native-link/`) do this.
 
+## The tree
+
+* `build/` -- the build scripts (`build/discs.py`: the retail install;
+  `build/retail.py`, `build/retail.sh`: the retail layout;
+  `build/reference.sh`, `build/progress.sh`: the scoreboard).
+* `progress/` -- the scoreboard's baseline and evidence
+  (`progress/README.md`; `progress/targets.py`: what is scored;
+  `progress/COMPILERS.md`: what built each binary).
+* `docs/` -- `BUILDING.md`, `INSTALL.md`, `PLAN.md`, `MODERN.md`,
+  `RETAIL_BUGS.md`, `CONSOLE.md`, `VARIABLES.md`, `LICENSE_NOTES.md`.
+* `ext/tools/`, `ext/toolchains/` -- the reconstruction tools and the
+  compilers (submodules).
+* `isos/` -- your disc image and the patch (not committed;
+  `isos/SHA256SUMS` is).
+
 ## Open questions
 
 - **The European release.** The redump dump exists (above). Get it, and
