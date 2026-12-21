@@ -91,8 +91,6 @@ This project builds on the work of others:
 - **Monolith Productions**, for LithTech, and for releasing the game
   code of _No One Lives Forever_ and _Aliens versus Predator 2_, on which
   the game's code was built.
-- **nolfsrc** and **avp2src**, whose reconstructions of the LithTech
-  engine of the Talon line this project is to start from.
 - **Wine**, which runs the compilers on Linux.
 - **redump.org**, for the verified disc image that the install checks
   against.
