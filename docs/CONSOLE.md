@@ -9,7 +9,7 @@ There is no build yet. The names in this file come from the retail
 binaries: the engine's command tables in `Lithtech.exe` (0x4c5228, 40
 entries of 12 bytes) and `server.dll` (0x1004b428, 8 entries), and the
 console programs that `CShell.dll` registers. The engine is of NOLF's
-generation (`docs/PLAN.md`), and 31 of its 40 client commands and all 8
+generation (`docs/PLAN.md`), and 32 of its 40 client commands and all 8
 server commands have the names of NOLF's. For those, "What it does" is
 what the command does in NOLF's engine (nolfsrc's `docs/CONSOLE.md`). It
 is not checked in this engine yet. "Not examined yet" means that only
@@ -62,7 +62,7 @@ spaces.
 | `HeapCompact` | | Compact the memory heap. |
 | `BlastServer` | | Does nothing. |
 
-These 9 commands are not in NOLF's engine. Not examined yet:
+These 8 commands are not in NOLF's engine. Not examined yet:
 
 | Command | Arguments | What it does |
 |---|---|---|
