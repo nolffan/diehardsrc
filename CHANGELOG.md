@@ -67,7 +67,7 @@ item is to be checked against the game's code before it is made.
 
 ### Multiplayer
 
-- **Internet play through a service such as OpenSpy**, in place of the
+- **Internet play through a service such as 333networks**, in place of the
   WON servers (`WONDLL.dll`), which no longer exist.
 
 ### Bug fixes

@@ -42,8 +42,9 @@ code for each item first:
 * 32-bit colour as the default, in place of 16-bit;
 * raw mouse input;
 * controllers through XInput, in place of DirectInput joysticks;
-* multiplayer again, through a service such as OpenSpy, in place of the
-  closed WON servers;
+* multiplayer again, through a service such as 333networks, in place
+  of the closed WON servers (333networks does not have this game in its
+  list of games: ask its operators to add it);
 * open-source libraries in place of the proprietary ones: OpenMiles for
   Miles (`mss32.dll`), our Bink player on FFmpeg for RAD's `binkw32.dll`,
   an open replacement for Smacker's `Smackw32.dll`, and a replacement for

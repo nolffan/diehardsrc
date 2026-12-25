@@ -72,4 +72,4 @@ variables.
 
 Not tested yet. Internet games used the WON servers (`WONDLL.dll`),
 which no longer exist. The modern build is to use a service such as
-OpenSpy ([`MODERN.md`](MODERN.md)).
+333networks ([`MODERN.md`](MODERN.md)).
