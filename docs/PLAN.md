@@ -99,7 +99,15 @@ in four revisions: 8168, 8447, 8799, and SP5 with the Processor Pack
 toolchain is in `ext/toolchains/`, with the DirectX 8.0 SDK, whose
 libraries the engine links.
 
-Third-party, and not built here: Bink and Smacker, Miles (with its filters,
+The 19 Miles filters (`.flt`) are the same files, byte for byte, as those
+of NOLF. They are already decompiled, in nolfsrc (`src/engine/filters/`):
+use that source here, for the legacy and the modern build. The game needs
+them: `Lithtech.exe` puts them on the sounds, the sound filters are in
+`Nakatomi.rez`, and `autoexec.cfg` has `SoundFilters` at 1. In the modern
+build, OpenMiles runs our filters from `filters/`, as in nolfsrc
+(its `docs/MODERN.md`, M-P1-39).
+
+Third-party, and not built here: Bink and Smacker, Miles (with its
 3D providers and MP3 decoder), Staccato Systems' SynthCore 3
 (`SoundMAX.dll`, the music and the footsteps; `CShell.dll` imports it),
 WON's `WONDLL.dll`, Microsoft's `Msvcp60.dll` and Wise's `Unwise.exe`.
